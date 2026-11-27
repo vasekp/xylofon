@@ -119,7 +119,8 @@
 
 \font\nadpis=csssbx10 at 12pt
 \def\pis#1#2#3{%
-  \vfill\eject
+  \mark{E}\vfill\eject
+  \mark{}
   \min=\toix{#2}%
   \max=\toix{#3}%
   {\nadpis #1}%
@@ -151,6 +152,45 @@
   \fi
 }
 \def\kill#1{}
+
+\newif\ifbook\bookfalse
+
+\newbox\leftpage
+\newbox\heldpage
+\output{%
+  \ifbook
+    \if\botmark E% end of song
+      \ifvoid\leftpage % two pages
+        \ifvoid\heldpage
+          \global\setbox\heldpage=\box255
+        \else % two single pages
+          \shipout\box\heldpage
+          \global\advance\pageno by 1
+          \shipout\box255
+          \global\advance\pageno by 1
+        \fi
+      \else % single page
+        \shipout\box\leftpage
+        \global\advance\pageno by 1
+        \shipout\box255
+        \global\advance\pageno by 1
+      \fi
+    \else% song continues
+      \ifvoid\leftpage
+        \global\setbox\leftpage=\box255
+      \else
+        \errmessage{more than two pages in song}
+      \fi
+    \fi
+  \else
+    \shipout\box255
+    \global\advance\pageno by 1
+  \fi
+}
+
+\def\bye{\par\vfill\mark{E}\supereject\end}
+
+\pdfcatalog{/PageLayout /TwoPageRight}
 
 \catcode`_=13
 \let_=\p
