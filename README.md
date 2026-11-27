@@ -9,4 +9,4 @@ Prostě noty na <s>xylofon</s>zvonkohru pro písničky, co máme z různých dů
 
 ![obrazek](https://github.com/user-attachments/assets/83be61ec-30cd-4b63-bae4-ea0d6356d664)
 
-Překlad: `pdfcsplain pisnicky.tex`
+Překlad: `pdfcsplain zpevnik.tex`
