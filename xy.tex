@@ -97,23 +97,14 @@
 \newcount\f \f=10
 \newcount\g \g=11
 \newcount\a \a=12
+\newcount\h \h=13
 
 \def\toix#1{\csname#1\endcsname}
 
-\def\barva#1{\ifcase#1%
-  1 0 0\or
-  0 1 0\or
-  1 1 0\or
-  0.6 0.4 0\or
-  0.2 0.2 1\or
-  0.7 0 0.7\or
-  1 1 1\or
-  1 0 0\or
-  0 1 0\or
-  1 1 0\or
-  0.6 0.4 0\or
-  0.2 0.2 1\or
-  0.7 0 0.7\fi}
+\catcode`|=13
+\let|=\or
+\def\barvy#1{\global\def\barva##1{\ifcase##1#1\or#1\fi}}
+\barvy{1 0 0 | 0 1 0 | 1 1 0 | 0.6 0.4 0 | 0.2 0.2 1 | 0.7 0 0.7 | 1 1 1}
 
 \everypar{\xdiff=0pt}
 
